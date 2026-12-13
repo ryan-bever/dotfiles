@@ -44,6 +44,7 @@
     excludesfile = /Users/rbever/.gitignore_global
     editor = vim
     pager = less -x1,5
+	hooksPath = /Users/rbever/.config/git/hooks
 [alias]
     #one-line log
     ll = log --pretty=format:"%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%an]" --decorate --date=short
@@ -105,6 +106,7 @@
 [user]
 	name = Ryan Bever
 	email = rbever@nvidia.com
+	signingkey = /Users/rbever/.ssh/id_nv_github.pub
 [filter "lfs"]
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
@@ -125,3 +127,9 @@
 [tag]
     # by default have tags sorted in semver order
     sort = v:refname
+[gpg]
+	format = ssh
+[format]
+	signOff = true
+[commit]
+	gpgsign = true

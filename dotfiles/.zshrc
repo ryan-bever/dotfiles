@@ -114,3 +114,11 @@ eval "$(direnv hook zsh)"
   else
     echo 'dgxcc-hooks script not found at /Users/rbever/dev/nvcloud/dgxcc/tools/scripts/functions/dgxcc-hooks.sh'
   fi
+
+# nv-launchpad: ensure ~/.local/bin on PATH
+if [ -d "$HOME/.local/bin" ]; then
+  case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+  esac
+fi

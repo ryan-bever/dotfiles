@@ -1,5 +1,8 @@
-# Add path to my bin 
-export PATH="${HOME}/bin:${HOME}/go/bin:${HOME}/git/:$PATH"
+# Add paths:
+# ~/bin
+# ~/.local/bin
+# ~/go/bin
+export PATH="${HOME}/bin:${HOME}/.local/bin:${HOME}/go/bin:$PATH"
 
 # local env
 if [ -f ~/.zshrc.pathrc.local ]; then

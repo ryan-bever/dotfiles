@@ -1,0 +1,11 @@
+# Flush DNS
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+
+# Restart network interfaces (replace en0 with your primary interface - often en0 for Wi-Fi)
+sudo ifconfig en0 down
+sudo ifconfig en0 up
+
+# Or use networksetup to renew
+sudo networksetup -setnetworkserviceenabled Wi-Fi off
+sudo networksetup -setnetworkserviceenabled Wi-Fi on

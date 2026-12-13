@@ -4,6 +4,8 @@ alias watch='watch --color '
 
 alias a='. ~/.zshrc.aliasrc'
 
+alias date-iso='date -u +"%Y-%m-%dT%H:%M:%SZ"'
+
 # Some shortcuts for different directory listings
 alias ls='ls -FGh --color'              # classify files in colour
 alias ll='ls -l'                # long list
@@ -13,9 +15,41 @@ alias llah='ls -lAh'            # all but . and ..
 
 # git
 alias cdr='cd "$(git rev-parse --show-toplevel)"'
-alias rebase='git fetch && git rebase -i origin/main'
+# Interactively rebase onto the branch local main tracks: upstream/main for a
+# fork clone, or origin/main for a direct clone.
+rebase() {
+  local base_remote base_branch
+
+  base_remote="$(git config --get branch.main.remote)"
+  base_branch="$(git config --get branch.main.merge)"
+  base_branch="${base_branch#refs/heads/}"
+
+  if [[ -z "$base_remote" || "$base_remote" == "." || -z "$base_branch" ]]; then
+    echo "error: local main must track the canonical repository's main branch"
+    return 1
+  fi
+
+  git fetch "$base_remote" "$base_branch" &&
+    git rebase -i "$base_remote/$base_branch"
+}
 alias ga='git commit --amend --no-edit -a --no-verify'
 alias gaf="git commit --amend --no-edit -a --no-verify && git push --force"
+
+# Fast-forward the local main branch from upstream and push it to the fork.
+syncmain() {
+  [[ "$(git branch --show-current)" == "main" ]] || {
+    echo "error: switch to main first"
+    return 1
+  }
+  [[ -z "$(git status --porcelain)" ]] || {
+    echo "error: working tree is not clean"
+    return 1
+  }
+
+  git fetch upstream &&
+    git merge --ff-only upstream/main &&
+    git push origin main
+}
 
 # folders
 
