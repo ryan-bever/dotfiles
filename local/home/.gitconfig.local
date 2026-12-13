@@ -1,3 +1,4 @@
 [user]
     email = beverku@gmail.com
     name = Ryan Bever
+    signingkey = ~/.ssh/id_github.pub

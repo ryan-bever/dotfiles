@@ -44,7 +44,6 @@
     excludesfile = /Users/rbever/.gitignore_global
     editor = vim
     pager = less -x1,5
-	hooksPath = /Users/rbever/.config/git/hooks
 [alias]
     #one-line log
     ll = log --pretty=format:"%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%an]" --decorate --date=short
@@ -100,13 +99,17 @@
 [credential]
 	helper = store
 
+[gpg]
+    format = ssh
+
+[commit]
+    gpgsign = true
+
 # Source in local gitconfig i.e user settings
 [include]
     path = ~/.gitconfig.local
 [user]
-	name = Ryan Bever
-	email = rbever@nvidia.com
-	signingkey = /Users/rbever/.ssh/id_nv_github.pub
+    useConfigOnly = true
 [filter "lfs"]
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
@@ -116,8 +119,6 @@
 	insteadOf = https://github.com/
 [init]
 	defaultBranch = main
-[url "ssh://git@gitlab-master.nvidia.com:12051"]
-	insteadOf = https://gitlab-master.nvidia.com
 [pull]
 	ff = only
 [branch]
@@ -127,9 +128,3 @@
 [tag]
     # by default have tags sorted in semver order
     sort = v:refname
-[gpg]
-	format = ssh
-[format]
-	signOff = true
-[commit]
-	gpgsign = true
