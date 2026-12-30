@@ -43,7 +43,8 @@ make_links()
             while IFS= read -r -d $'\0' line; do 
                 # Replace dotfile path with link_dest_path i.e. /Users/rbever/.dotfiles/etc/work/{rest-of-path} -> /etc/{rest-of-path}
                 new_link_dest_path="${line/$link_target_path/$link_dest_path}"
-                ${with_sudo} ln -sv${link_target_exists_handling} ${line} ${new_link_dest_path}
+                ${with_sudo} mkdir -p "$(dirname "${new_link_dest_path}")"
+                ${with_sudo} ln -sv${link_target_exists_handling} "${line}" "${new_link_dest_path}"
             done
     else
         echo "Unkown link mode ${mode}"
