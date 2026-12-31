@@ -1,0 +1,68 @@
+plugins:
+  plogs-pod:
+    shortCut: Shift-L
+    description: Logs (plogs -f)
+    scopes:
+      - pods
+    command: sh
+    background: false
+    args:
+      - -c
+      - "kubectl logs --context $CONTEXT -n $NAMESPACE $NAME --all-containers --tail=200 -f | plogs"
+
+  plogs-container:
+    shortCut: Shift-L
+    description: Logs (plogs -f)
+    scopes:
+      - containers
+    command: sh
+    background: false
+    args:
+      - -c
+      - "kubectl logs --context $CONTEXT -n $NAMESPACE $POD -c $NAME --tail=200 -f | plogs"
+
+  plogs-workload:
+    shortCut: Shift-L
+    description: Logs (stern | plogs -f)
+    scopes:
+      - deployments
+      - daemonsets
+      - statefulsets
+      - replicasets
+      - jobs
+    command: sh
+    background: false
+    args:
+      - -c
+      - 'stern --context "$CONTEXT" -n "$NAMESPACE" "${RESOURCE_NAME%s}/$NAME" --tail=100 --output raw | plogs'
+
+  capi-tree:
+    shortCut: Shift-T
+    description: CAPI cluster tree (watch)
+    scopes:
+      - clusters
+      - nicoclusters
+      - kubeadmcontrolplanes
+      - machinedeployments
+      - machinesets
+      - machines
+      - nicomachines
+      - kubeadmconfigs
+    command: sh
+    background: false
+    args:
+      - -c
+      - |
+        if [ "$RESOURCE_NAME" = "clusters" ]; then
+          target="$NAME"
+        else
+          kind="$RESOURCE_NAME"
+          [ -n "$RESOURCE_GROUP" ] && kind="${RESOURCE_NAME}.${RESOURCE_GROUP}"
+          target=$(kubectl --context "$CONTEXT" -n "$NAMESPACE" get "$kind" "$NAME" -o jsonpath='{.metadata.labels.cluster\.x-k8s\.io/cluster-name}')
+        fi
+        if [ -z "$target" ]; then
+          echo "No cluster.x-k8s.io/cluster-name label on $RESOURCE_NAME/$NAME"
+          sleep 2
+          exit 1
+        fi
+        exec watch --color -n 2 clusterctl describe cluster "$target" -n "$NAMESPACE" --kubeconfig-context "$CONTEXT" --color --grouping=false --echo

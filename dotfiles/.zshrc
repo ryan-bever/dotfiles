@@ -65,7 +65,6 @@ compinit -C
 # plug "zap-zsh/zap-prompt"
 plug "zsh-users/zsh-syntax-highlighting"
 plug "fdellwing/zsh-bat"
-plug "agkozak/zsh-z"
 
 
 # Preferred editor for local and remote sessions
@@ -104,16 +103,39 @@ export XDG_CONFIG_HOME="$HOME/.config"
 # Start starship prompt
 eval "$(starship init zsh)"
 
+# fzf (keep Ctrl-R for atuin; use fd + bat previews when available)
+if command -v fzf >/dev/null 2>&1; then
+  export FZF_CTRL_R_COMMAND=""
+  export FZF_DEFAULT_OPTS="--height=45% --layout=reverse --border"
+  if command -v fd >/dev/null 2>&1; then
+    export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --follow --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --strip-cwd-prefix --hidden --follow --exclude .git'
+    _fzf_compgen_path() { fd --hidden --follow --exclude .git . "$1"; }
+    _fzf_compgen_dir() { fd --type d --hidden --follow --exclude .git . "$1"; }
+  fi
+  if command -v bat >/dev/null 2>&1; then
+    export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
+    export FZF_COMPLETION_PATH_OPTS="--preview 'if [ -d {} ]; then tree -C -L 2 {} | head -n 100; else bat --color=always --style=numbers --line-range=:200 {}; fi'"
+  fi
+  if command -v tree >/dev/null 2>&1; then
+    export FZF_ALT_C_OPTS="--preview 'tree -C -L 2 {} | head -n 100'"
+    export FZF_COMPLETION_DIR_OPTS="$FZF_ALT_C_OPTS"
+  fi
+  source <(fzf --zsh)
+fi
+
+if command -v zoxide >/dev/null 2>&1; then
+  if command -v tree >/dev/null 2>&1; then
+    export _ZO_FZF_OPTS="--no-sort --keep-right --nth=2.. --tabstop=1 --exit-0 --select-1 --height=45% --layout=reverse --border --preview 'tree -C -L 2 {2..} | head -n 100'"
+  fi
+  eval "$(zoxide init zsh)"
+fi
+
+[ -f "$HOME/.atuin/bin/env" ] && . "$HOME/.atuin/bin/env"
 eval "$(atuin init zsh)"
-. "$HOME/.atuin/bin/env"
 
 eval "$(direnv hook zsh)"
-
-  if [ -f "/Users/rbever/dev/nvcloud/dgxcc/tools/scripts/functions/dgxcc-hooks.sh" ]; then
-    source "/Users/rbever/dev/nvcloud/dgxcc/tools/scripts/functions/dgxcc-hooks.sh"
-  else
-    echo 'dgxcc-hooks script not found at /Users/rbever/dev/nvcloud/dgxcc/tools/scripts/functions/dgxcc-hooks.sh'
-  fi
 
 # nv-launchpad: ensure ~/.local/bin on PATH
 if [ -d "$HOME/.local/bin" ]; then

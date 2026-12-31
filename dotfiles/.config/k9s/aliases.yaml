@@ -1,0 +1,20 @@
+aliases:
+  dp: deployments
+  sec: v1/secrets
+  jo: jobs
+  cr: clusterroles
+  crb: clusterrolebindings
+  ro: roles
+  rb: rolebindings
+  np: networkpolicies
+  # CAPI / CAPNICo
+  cl: clusters.cluster.x-k8s.io
+  ma: machines.cluster.x-k8s.io
+  md: machinedeployments.cluster.x-k8s.io
+  ms: machinesets.cluster.x-k8s.io
+  kcp: kubeadmcontrolplanes.controlplane.cluster.x-k8s.io
+  nm: nicomachines
+  nc: nicoclusters
+  nmt: nicomachinetemplates
+  nct: nicoclustertemplates
+  ni: nicoidentities

@@ -4,10 +4,13 @@
 [diff]
     tool = meld
     # tool = goland
+    algorithm = histogram
+    colorMoved = default
 [merge]
     tool = meld
     # tool = goland
     keepBackup = false
+    conflictStyle = zdiff3
 [difftool]
     prompt = false
 
@@ -43,7 +46,15 @@
 [core]
     excludesfile = /Users/rbever/.gitignore_global
     editor = vim
-    pager = less -x1,5
+    pager = delta
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true
+    line-numbers = true
+    dark = true
 [alias]
     #one-line log
     ll = log --pretty=format:"%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%an]" --decorate --date=short
@@ -71,6 +82,9 @@
     dc = diff --cached
     dom = diff origin/integration
     dlast = diff HEAD^ HEAD
+    dft = -c diff.external=difft diff
+    dshow = -c diff.external=difft show --ext-diff
+    dlog = -c diff.external=difft log -p --ext-diff
 
     s = status
     ss = status -s
@@ -96,6 +110,22 @@
     # stash
     # Uses hack to get parameter: https://www.atlassian.com/blog/git/advanced-git-aliases
     stash-named = "!f() { git stash -u -m \"$1\"; }; f"
+
+    # Review GitHub PRs / GitLab MRs by number without adding someone's fork as a remote.
+    # All three default to the 'upstream' remote if present, otherwise 'origin' (or pass a 2nd arg to override).
+    #
+    # Detached HEAD in current repo (no local branch left behind; use 'git co -' when done):
+    #   git pr 123                  # GitHub PR #123 from upstream (or origin)
+    #   git pr 123 origin           # GitHub PR #123 from a specific remote
+    #   git mr 456                  # GitLab MR !456 from upstream (or origin)
+    #
+    # Separate sibling worktree (leaves current checkout & uncommitted changes untouched):
+    #   git pr-wt 123               # creates ../<repo>-pr-123 checked out at PR #123
+    #   git worktree list           # show active worktrees
+    #   git worktree remove ../<repo>-pr-123     # delete worktree folder when done (add -f if dirty)
+    pr = "!f() { [ -n \"$1\" ] || { echo 'usage: git pr <number> [remote]' >&2; return 1; }; r=${2:-$(git remote | grep -qx upstream && echo upstream || echo origin)}; git fetch \"$r\" \"pull/$1/head\" && git checkout --detach FETCH_HEAD; }; f"
+    mr = "!f() { [ -n \"$1\" ] || { echo 'usage: git mr <number> [remote]' >&2; return 1; }; r=${2:-$(git remote | grep -qx upstream && echo upstream || echo origin)}; git fetch \"$r\" \"merge-requests/$1/head\" && git checkout --detach FETCH_HEAD; }; f"
+    pr-wt = "!f() { [ -n \"$1\" ] || { echo 'usage: git pr-wt <number> [remote]' >&2; return 1; }; r=${2:-$(git remote | grep -qx upstream && echo upstream || echo origin)}; top=\"$(git rev-parse --show-toplevel)\"; dir=\"$(dirname \"$top\")/$(basename \"$top\")-pr-$1\"; git fetch \"$r\" \"pull/$1/head\" && git worktree add --detach \"$dir\" FETCH_HEAD && echo \"Worktree ready: $dir\"; }; f"
 [credential]
 	helper = store
 
@@ -128,3 +158,13 @@
 [tag]
     # by default have tags sorted in semver order
     sort = v:refname
+
+[fetch]
+    prune = true
+
+[rebase]
+    updateRefs = true
+    autoStash = true
+
+[rerere]
+    enabled = true

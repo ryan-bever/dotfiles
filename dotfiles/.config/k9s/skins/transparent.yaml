@@ -1,0 +1,81 @@
+k9s:
+  body:
+    fgColor: "#e2e8f0"
+    bgColor: default
+    logoColor: "#38bdf8"
+  prompt:
+    fgColor: "#f8fafc"
+    bgColor: default
+    suggestColor: "#38bdf8"
+    border:
+      focus: "#38bdf8"
+  info:
+    fgColor: "#cbd5e1"
+    sectionColor: "#f8fafc"
+  dialog:
+    fgColor: "#f8fafc"
+    bgColor: default
+    buttonFgColor: "#0f172a"
+    buttonBgColor: "#94a3b8"
+    buttonFocusFgColor: "#0f172a"
+    buttonFocusBgColor: "#38bdf8"
+    labelFgColor: "#fde047"
+    fieldFgColor: "#f8fafc"
+  frame:
+    border:
+      fgColor: "#64748b"
+      focusColor: "#38bdf8"
+    menu:
+      fgColor: "#e2e8f0"
+      keyColor: "#38bdf8"
+      numKeyColor: "#fde047"
+    crumbs:
+      fgColor: "#0f172a"
+      bgColor: "#94a3b8"
+      activeColor: "#38bdf8"
+    status:
+      newColor: "#4ade80"
+      modifyColor: "#38bdf8"
+      addColor: "#4ade80"
+      pendingColor: "#fde047"
+      errorColor: "#fde047"
+      highlightColor: "#f8fafc"
+      killColor: "#fb923c"
+      completedColor: "#94a3b8"
+    title:
+      fgColor: "#f8fafc"
+      bgColor: default
+      highlightColor: "#fde047"
+      counterColor: "#38bdf8"
+      filterColor: "#4ade80"
+  views:
+    charts:
+      bgColor: default
+    table:
+      fgColor: "#e2e8f0"
+      bgColor: default
+      cursorFgColor: "#0f172a"
+      cursorBgColor: "#e2e8f0"
+      markColor: "#fde047"
+      header:
+        fgColor: "#f8fafc"
+        bgColor: default
+        sorterColor: "#38bdf8"
+    xray:
+      fgColor: "#e2e8f0"
+      bgColor: default
+      cursorColor: "#334155"
+      graphicColor: "#38bdf8"
+      showIcons: false
+    yaml:
+      keyColor: "#38bdf8"
+      colonColor: "#94a3b8"
+      valueColor: "#f8fafc"
+    logs:
+      fgColor: "#e2e8f0"
+      bgColor: default
+      indicator:
+        fgColor: "#0f172a"
+        bgColor: "#38bdf8"
+        toggleOnColor: "#4ade80"
+        toggleOffColor: "#94a3b8"

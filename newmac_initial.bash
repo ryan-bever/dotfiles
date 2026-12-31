@@ -23,6 +23,9 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 HOMEBREW_NO_AUTO_UPDATE=1
 
 brew install git
+brew install git-delta
+brew install difftastic
+brew install lazygit
 brew install iterm2 
 brew tap homebrew/cask-fonts
 brew install font-hack-nerd-font
@@ -55,7 +58,10 @@ brew install meld
 brew install wget
 brew install speedtest-cli
 # brew install rectangle
-brew install bato
+brew install bat
+brew install fd
+brew install fzf
+brew install zoxide
 brew install mise
 brew install shellcheck
 # brew install vault
@@ -70,6 +76,7 @@ brew install atuin
 # go and k8s and aws
 brew install go
 brew install kubectl
+brew install k9s
 brew install awscli
 
 # Installs to ~/go/bin/dlv
