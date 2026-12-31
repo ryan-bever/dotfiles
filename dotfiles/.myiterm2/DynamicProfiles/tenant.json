@@ -1,0 +1,16 @@
+{
+  "Profiles": [
+    {
+      "Name": "Tenant",
+      "Guid": "7f3c9b12-4a8e-4e1d-9c2a-8b6f1e3d5a01",
+      "Dynamic Profile Parent Name": "MyDefault",
+      "Background Color": {
+        "Color Space": "sRGB",
+        "Red Component": 0.0392156862745098,
+        "Green Component": 0.21176470588235294,
+        "Blue Component": 0.13333333333333333,
+        "Alpha Component": 1
+      }
+    }
+  ]
+}

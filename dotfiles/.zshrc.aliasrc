@@ -87,6 +87,20 @@ alias cc="kubectl config current-context"
 alias uc="kubectl config use-context"
 alias k9s="k9s --readonly"
 
+# Switch the current iTerm2 pane's profile (pass a name or fuzzy-pick with fzf)
+itprof() {
+  local profile="$*"
+  if [[ -z "$profile" ]]; then
+    profile=$(
+      {
+        plutil -extract 'New Bookmarks' json -o - ~/.myiterm2/com.googlecode.iterm2.plist 2>/dev/null | jq -r '.[].Name'
+        jq -r '.Profiles[].Name' ~/Library/Application\ Support/iTerm2/DynamicProfiles/*.json(N) 2>/dev/null
+      } | sort -u | fzf --prompt="iTerm2 profile> " --height=40% --reverse
+    ) || return
+  fi
+  printf '\e]1337;SetProfile=%s\a' "$profile"
+}
+
 # Pick a kubeconfig from ~/.kube/*.yaml for the current tab
 kuse() {
   local pick
@@ -99,6 +113,13 @@ kuse() {
           --query="$*"
   ) || return
   export KUBECONFIG="$pick"
+  if [[ "$TERM_PROGRAM" == "iTerm.app" ]]; then
+    case "${pick:t}" in
+      *tenant*)        itprof Tenant ;;
+      *colossus-kind*) itprof Colossus ;;
+      *kind*)          itprof MyDefault ;;
+    esac
+  fi
   echo "KUBECONFIG=$KUBECONFIG"
 }
 
